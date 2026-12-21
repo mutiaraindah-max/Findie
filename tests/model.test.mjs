@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {parseCoords,validate,matchReport,readReport,canManage,localDate,validDate} from '../src/model.ts';
+import {readFileSync} from 'node:fs';
+
+const item={id:'test-1',ownerId:'uid-pelapor',name:'Tumbler pink',description:'Botol minum pink',category:'minum',kind:'lost',status:'open',date:localDate(),place:'Kantin',handover:'',coordinates:'-7.77,110.37',accuration:'5 m',createdAt:100,updatedAt:100};
+assert.deepEqual(parseCoords('-7.5,110.2'),[-7.5,110.2]);
+for(const v of ['','91,0','0,181','a,b','1,2,3','1,'])assert.equal(parseCoords(v),null);
+assert.equal(validDate('2026-02-30'),false);
+assert.equal(validDate(localDate()),true);
+assert.equal(validate(item),null);
+assert.equal(validate({...item,kind:'found',status:'resolved'}),null);
+assert.ok(validate({...item,name:''}));
+assert.ok(validate({...item,date:'2999-01-01'}));
+assert.equal(matchReport(item,'tumbler','minum','lost','open'),true);
+assert.equal(matchReport(item,'tumbler','minum','found','open'),false);
+assert.equal(canManage(item,'uid-pelapor'),true);
+assert.equal(canManage(item,'uid-lain'),false);
+assert.equal(canManage(item,null),false);
+assert.equal(readReport({name:'invalid'},'bad'),null);
+assert.equal(readReport(item,'newid')?.id,'newid');
+const rules=JSON.parse(readFileSync(new URL('../database.rules.json',import.meta.url),'utf8'));
+assert.equal(rules.rules['.write'],false);
+assert.equal(rules.rules.points['.read'],'auth != null');
+assert.ok(rules.rules.points.$id['.write'].includes("data.child('ownerId').val() === auth.uid"));
+assert.equal(rules.rules.claims,undefined);
+console.log('PASS: GPS, validasi data, filter, model kepemilikan dan pemeriksaan struktur rules.');

@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Findie",
+    "slug": "findie-campus",
+    "version": "3.0.0",
+    "orientation": "portrait",
+    "scheme": "findie",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFF6FA",
+    "android": {
+      "package": "com.findie.campus",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFE0ED"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.findie.campus"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Findie menggunakan lokasi saat Anda mencatat titik kehilangan atau penemuan barang."
+        }
+      ]
+    ],
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF6FA"
+    }
+  }
+}

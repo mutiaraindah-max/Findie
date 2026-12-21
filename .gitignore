@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+android/.gradle/
+ios/Pods/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store

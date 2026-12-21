@@ -1,0 +1,58 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "points": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && ((!data.exists() && newData.exists() && newData.child('ownerId').val() === auth.uid) || (data.exists() && data.child('ownerId').val() === auth.uid && (!newData.exists() || newData.child('ownerId').val() === auth.uid)))",
+        ".validate": "newData.hasChildren(['name','description','category','kind','status','date','place','handover','coordinates','accuration','ownerId','createdAt','updatedAt'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "description": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500"
+        },
+        "category": {
+          ".validate": "newData.val() === 'elektronik' || newData.val() === 'identitas' || newData.val() === 'aksesori' || newData.val() === 'minum' || newData.val() === 'buku' || newData.val() === 'lainnya'"
+        },
+        "kind": {
+          ".validate": "(newData.val() === 'lost' || newData.val() === 'found') && (!data.exists() || newData.val() === data.val())"
+        },
+        "status": {
+          ".validate": "newData.val() === 'open' || newData.val() === 'resolved'"
+        },
+        "date": {
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+        },
+        "place": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+        },
+        "handover": {
+          ".validate": "newData.isString() && newData.val().length <= 150"
+        },
+        "coordinates": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "accuration": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "ownerId": {
+          ".validate": "newData.isString() && newData.val() === auth.uid && (!data.exists() || newData.val() === data.val())"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && (!data.exists() || newData.val() === data.val())"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().matches(/^0[0-9]{9,13}$/)"
+        }
+      }
+    }
+  }
+}
